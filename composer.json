@@ -1,0 +1,13 @@
+{
+    "name": "eval/contact-manager",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        },
+        "files": [
+            "src/Helpers/hydrate.php",
+            "src/Helpers/render.php",
+            "src/Helpers/redirect.php"
+        ]
+    }
+}
