@@ -1,5 +1,8 @@
+-- Active: 1793880052381@@127.0.0.1@3307@ajax_registration
 -- Base de données pour l'application de gestion de contacts
 -- Créer la base de données
+
+DROP DATABASE IF EXISTS contact_manager;
 CREATE DATABASE IF NOT EXISTS contact_manager CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- Utiliser la base de données

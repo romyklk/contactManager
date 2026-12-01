@@ -1,5 +1,7 @@
 <?php
+namespace App\Models;
 
+use PDO;
 /**
  * Classe Database
  * Gère la connexion unique à la base de données (Pattern Singleton)
@@ -8,7 +10,7 @@
 class Database
 {
     // Paramètres de connexion (à adapter si nécessaire)
-    private const DB_HOST = 'localhost';
+    private const DB_HOST = 'mysql';
     private const DB_NAME = 'contact_manager';
     private const DB_USER = 'root';
     private const DB_PASS = 'root';

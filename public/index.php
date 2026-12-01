@@ -13,6 +13,7 @@ $controller = new ContactController();
 
 $action = $_GET['action'] ?? 'index';
 
+
 match ($action) {
     'index' => $controller->index(),
     'create' => $controller->create(),
