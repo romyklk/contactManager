@@ -18,6 +18,21 @@ CREATE TABLE IF NOT EXISTS contacts (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
+
+-- Table catégories
+CREATE TABLE IF NOT EXISTS categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+-- Insertion de quelques catégories de test
+INSERT INTO
+    categories (nom)
+VALUES
+    ('Famille'),
+    ('Amis'),
+    ('Travail');
+
 -- Insertion de quelques données de test
 INSERT INTO
     contacts (nom, prenom, email, telephone)

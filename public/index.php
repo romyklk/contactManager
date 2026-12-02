@@ -7,9 +7,11 @@
 // Chargement automatique des classes (Composer)
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Controllers\CategorieController;
 use App\Controllers\ContactController;
 
 $controller = new ContactController();
+$categorie = new CategorieController();
 
 $action = $_GET['action'] ?? 'index';
 
@@ -19,5 +21,6 @@ match ($action) {
     'create' => $controller->create(),
     'edit' => $controller->edit(),
     'delete' => $controller->delete(),
+    'categories' => $categorie->showCategories(),
     default => $controller->index()
 };

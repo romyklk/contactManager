@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Categorie;
 use App\Models\Contact;
 use PDO;
 
@@ -67,5 +68,20 @@ class ContactRepository
         }
 
         return $obj;
+    }
+
+    // showCategories
+
+    public function showCategories(): array
+    {
+        $sql = "SELECT * FROM categories ORDER BY nom ASC";
+        $query = $this->db->prepare($sql);
+        $query->execute();
+        $categories = [];
+
+        foreach ($query->fetchAll() as $row) {
+            $categories[] = $this->hydrate(Categorie::class, $row);
+        }
+        return $categories;
     }
 }

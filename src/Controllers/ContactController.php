@@ -110,4 +110,19 @@ class ContactController
         header("Location: " . $url);
         exit;
     }
+
+
+    ///// Créer une méthode pour afficher les catégories
+
+    public function showCategories()
+    {
+        $categories = $this->contactRepository->showCategories();
+
+        $this->render(
+            'categories/liste',
+            [
+                'categories' => $categories
+            ]
+        );
+    }
 }
