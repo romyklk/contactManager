@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Categorie;
 use App\Models\CategorieRepository;
 
 
@@ -28,6 +29,21 @@ class CategorieController
         );
     }
 
+    public function createCategorie()
+    {
+        if($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $categories = new Categorie();
+            $categories->setNom($_POST['nom']);
+            $this->categorieRepository->insertCategorie($categories);
+            $this->redirect('?action=categories');
+        }
+
+
+        $this->render('categories/form',[
+            'pageTitle' => 'Créer une catégorie'
+        ]);
+    }
+
     private function render(string $view, array $donnees = []): void
     {
         $fichier =  __DIR__ . '/../Views/' . $view . '.php';
@@ -42,5 +58,11 @@ class CategorieController
         } else {
             throw new \Exception("Le fichier de vue '$fichier' n'existe pas.");
         }
+    }
+
+    private function redirect(string $url): never
+    {
+        header("Location: " . $url);
+        exit;
     }
 }

@@ -30,6 +30,15 @@ class CategorieRepository
         return $categories;
     }
 
+    public function insertCategorie(Categorie $categorie): void
+    {
+        $sql = "INSERT INTO categories (nom) VALUES (:nom)";
+        $query = $this->db->prepare($sql);
+        $query->bindValue(':nom', $categorie->getNom());
+        $query->execute();
+        
+    }
+
     private function hydrate(string $classe, array $ligne): object
     {
         // créer une instance de la classe reçu

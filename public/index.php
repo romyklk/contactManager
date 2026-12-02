@@ -22,5 +22,6 @@ match ($action) {
     'edit' => $controller->edit(),
     'delete' => $controller->delete(),
     'categories' => $categorie->showCategories(),
+    'createCategorie' => $categorie->createCategorie(),
     default => $controller->index()
 };
