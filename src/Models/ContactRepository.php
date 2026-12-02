@@ -31,7 +31,9 @@ class ContactRepository
     }
 
     // TODO : retourne un contact, ou false s'il n'existe pas
-    public function findById(int $id): Contact|false {}
+    public function findById(int $id): Contact|false {
+        //1 récupérer le contact par son id. si le contact n'existe pas, retourner false sinon retourner le contact hydraté
+    }
 
     // TODO : ajoute un contact et retourne son id
     public function insert(Contact $contact): int {
@@ -47,7 +49,16 @@ class ContactRepository
     }
 
     // TODO : modifie un contact
-    public function update(Contact $contact): bool {}
+    public function update(Contact $contact): bool {
+        $sql = "UPDATE contacts SET nom = :nom, prenom = :prenom, email = :email, telephone = :telephone WHERE id = :id";
+        $query = $this->db->prepare($sql);
+        $query->bindValue(':nom', $contact->getNom());
+        $query->bindValue(':prenom', $contact->getPrenom());
+        $query->bindValue(':email', $contact->getEmail());
+        $query->bindValue(':telephone', $contact->getTelephone());
+        $query->bindValue(':id', $contact->getId());
+        return $query->execute();
+    }
 
     // TODO : supprime un contact
     public function delete(int $id): bool {}

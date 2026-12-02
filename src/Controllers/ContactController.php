@@ -55,7 +55,12 @@ class ContactController
     }
 
     // TODO : affiche le formulaire pré-rempli (GET), modifie le contact (POST)
-    public function edit() {}
+    public function edit() {
+        //2 ==> vérifier si l'id est présent dans l'URL
+        // 3 ==> récupérer le contact par son id en passant le findById du repository
+
+        // si le existe alors appeler récup et validate pour récupérer les données et les valider puis mettre à jour le contact avec update du repository et rediriger vers la page d'accueil
+    }
 
     // TODO : supprime un contact
     public function delete() {}
