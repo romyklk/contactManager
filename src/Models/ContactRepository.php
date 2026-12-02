@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Models\Contact;
-use function App\Helpers\hydrate;
+use PDO;
 
 class ContactRepository
 {
@@ -22,8 +22,9 @@ class ContactRepository
         $query = $this->db->prepare($sql);
         $query->execute();
         $contacts = [];
+
         foreach ($query->fetchAll() as $row) {
-            $contacts[] = hydrate(Contact::class, $row);
+            $contacts[] = $this->hydrate(Contact::class, $row);
         }
         return $contacts;
     }
@@ -32,11 +33,39 @@ class ContactRepository
     public function findById(int $id): Contact|false {}
 
     // TODO : ajoute un contact et retourne son id
-    public function insert(Contact $contact): int {}
+    public function insert(Contact $contact): int {
+        $sql = "INSERT INTO contacts (nom, prenom, email, telephone)
+                    VALUES (:nom, :prenom, :email, :telephone)";
+        $query = $this->db->prepare($sql);
+        $query->bindValue(':nom', $contact->getNom());
+        $query->bindValue(':prenom', $contact->getPrenom());
+        $query->bindValue(':email', $contact->getEmail());
+        $query->bindValue(':telephone', $contact->getTelephone());
+        $query->execute();
+        return (int)$this->db->lastInsertId();
+    }
 
     // TODO : modifie un contact
     public function update(Contact $contact): bool {}
 
     // TODO : supprime un contact
     public function delete(int $id): bool {}
+
+
+    private function hydrate(string $classe, array $ligne): object
+    {
+        // créer une instance de la classe reçu
+        $obj = new $classe();
+
+        foreach ($ligne as $key => $value) {
+            // construire le nom du setter correspondant à la clé
+            $setter = 'set' . str_replace('_', '', ucwords($key, '_'));
+            // Vérifier si le setter existe dans l'objet avant de l'appeler
+            if (method_exists($obj, $setter)) {
+                $obj->$setter($value);
+            }
+        }
+
+        return $obj;
+    }
 }

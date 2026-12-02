@@ -13,16 +13,18 @@
         </tr>
     </thead>
     <tbody>
-        <!-- Ligne d'exemple : à répéter pour chaque contact -->
+        <?php foreach($contacts as $contact): ?>
         <tr>
-            <td>Dupont</td>
-            <td>Jean</td>
-            <td>jean.dupont@email.com</td>
-            <td>0601020304</td>
+            <td><?= htmlspecialchars($contact->getNom()) ?></td>
+            <td><?= htmlspecialchars($contact->getPrenom()) ?></td>
+            <td><?= htmlspecialchars($contact->getEmail()) ?></td>
+            <td><?= htmlspecialchars($contact->getTelephone()) ?></td>
             <td>
-                <a href="#" class="btn">Modifier</a>
-                <a href="#" class="btn btn-danger">Supprimer</a>
+                <a href="index.php?action=edit&id=<?= htmlspecialchars($contact->getId()) ?>" class="btn">Modifier</a>
+                <a href="index.php?action=delete&id=<?= htmlspecialchars($contact->getId()) ?>" class="btn btn-danger">Supprimer</a>
             </td>
         </tr>
+        <?php endforeach; ?>
+
     </tbody>
 </table>
